@@ -71,11 +71,11 @@ interface CallRegionSettingsViewModel {
     fun onEditorStateChange(state: CallRegionEditorUiState)
 
     /**
-     * Set the dialog visibility.
+     * Set the editor visibility.
      *
-     * @param visible The new dialog visibility.
+     * @param visible The new editor visibility.
      */
-    fun onDialogVisibilityChange(visible: Boolean)
+    fun onEditorVisibilityChange(visible: Boolean)
 
     /**
      * Set the call region.
@@ -99,19 +99,19 @@ class HiltCallRegionSettingsViewModel @Inject constructor(
         CallRegionEditorUiState()
     )
 
-    private val _isDialogVisible: MutableStateFlow<Boolean> = MutableStateFlow(
+    private val _isEditorVisible: MutableStateFlow<Boolean> = MutableStateFlow(
         false
     )
 
     override val uiState: StateFlow<CallRegionSettingsUiState> = combine(
         appSettingsRepository.callRegion,
         _editorState,
-        _isDialogVisible,
-    ) { callRegion, editorState, isDialogVisible ->
+        _isEditorVisible,
+    ) { callRegion, editorState, isEditorVisible ->
         CallRegionSettingsUiState(
             callRegion = LoadState.Loaded(callRegion),
             editorState = editorState,
-            isEditorVisible = isDialogVisible,
+            isEditorVisible = isEditorVisible,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -123,8 +123,8 @@ class HiltCallRegionSettingsViewModel @Inject constructor(
         _editorState.value = state
     }
 
-    override fun onDialogVisibilityChange(visible: Boolean) {
-        val currentVisibility = _isDialogVisible.value
+    override fun onEditorVisibilityChange(visible: Boolean) {
+        val currentVisibility = _isEditorVisible.value
 
         if (currentVisibility == visible) {
             return // Already in the desired state
@@ -135,7 +135,7 @@ class HiltCallRegionSettingsViewModel @Inject constructor(
                 callRegion = uiState.value.callRegion.valueOrNull(),
             )
         }
-        _isDialogVisible.value = visible
+        _isEditorVisible.value = visible
     }
 
     override fun onCallRegionChange(region: String?) {
@@ -204,7 +204,7 @@ fun CallRegionSettingsItem(
         },
         modifier = modifier
             .clickable {
-                viewModel.onDialogVisibilityChange(true)
+                viewModel.onEditorVisibilityChange(true)
             },
     )
 
@@ -215,11 +215,11 @@ fun CallRegionSettingsItem(
                 viewModel.onEditorStateChange(it)
             },
             onCancel = {
-                viewModel.onDialogVisibilityChange(false)
+                viewModel.onEditorVisibilityChange(false)
             },
             onSave = {
                 viewModel.onCallRegionChange(uiState.editorState.callRegion)
-                viewModel.onDialogVisibilityChange(false)
+                viewModel.onEditorVisibilityChange(false)
             }
         )
     }
@@ -274,7 +274,7 @@ fun buildPreviewCallRegionSettingsViewModel(): CallRegionSettingsViewModel {
             CallRegionSettingsUiState()
         )
 
-        override fun onDialogVisibilityChange(visible: Boolean) {
+        override fun onEditorVisibilityChange(visible: Boolean) {
             error("Preview only")
         }
 

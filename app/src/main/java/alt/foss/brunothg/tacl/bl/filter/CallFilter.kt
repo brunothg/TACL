@@ -15,6 +15,20 @@ import alt.foss.brunothg.tacl.bl.filter.matchers.CallMatcher
 import alt.foss.brunothg.tacl.misc.ID
 
 /**
+ * Alias for the filter process result with intermediates.
+ *
+ * First element is the trace and second the result
+ */
+typealias FilterTrace = Pair<List<FilterTraceEntry>, FilterAction>
+
+/**
+ * Alias for a filter trace entry.
+ *
+ * First element is the filter and second the resulting action at a specific point in the filter trace.
+ */
+typealias FilterTraceEntry = Pair<CallFilter, FilterAction>
+
+/**
  * A call filter defining if a call is filtered and if so how to handle it.
  *
  * @property orderIndex The order in which this filter will be applied.
@@ -46,7 +60,7 @@ data class CallFilter(
          */
         fun Collection<CallFilter>.filterCallWithIntermediate(
             call: Call,
-        ): Pair<List<Pair<CallFilter, FilterAction>>, FilterAction> {
+        ): FilterTrace {
             return this
                 .filter { it.enabled }
                 .filter {

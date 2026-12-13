@@ -10,6 +10,8 @@
 
 package alt.foss.brunothg.tacl.ui.components.misc
 
+import alt.foss.brunothg.tacl.R
+import alt.foss.brunothg.tacl.ui.theme.TaclPreview
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,8 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import alt.foss.brunothg.tacl.R
-import alt.foss.brunothg.tacl.ui.theme.TaclPreview
+import androidx.compose.ui.window.DialogProperties
 
 typealias SimpleDialogButtons = List<@Composable () -> Unit>
 
@@ -37,12 +38,16 @@ typealias SimpleDialogButtons = List<@Composable () -> Unit>
 fun SimpleDialog(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    properties: DialogProperties = DialogProperties(
+        dismissOnClickOutside = false,
+    ),
     header: (@Composable () -> Unit)? = null,
     buttons: SimpleDialogButtons = emptyList(),
     content: @Composable () -> Unit,
 ) {
     Dialog(
         onDismissRequest = onDismiss,
+        properties = properties,
     ) {
         Surface(
             shape = MaterialTheme.shapes.extraLarge,

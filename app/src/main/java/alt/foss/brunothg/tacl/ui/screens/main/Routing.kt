@@ -77,19 +77,18 @@ enum class NavItem(
         iconRes = R.drawable.ic_m3_settings_phone,
     ),
 
-    Debug(
-        route = Route.Debug,
-        labelRes = R.string.nav_debug_label,
-        descriptionRes = R.string.nav_debug_description,
-        iconRes = R.drawable.ic_m3_experiment,
-        enabled = BuildConfig.DEBUG, // TODO rm if implemented
-    ),
-
     Log(
         route = Route.Log,
         labelRes = R.string.nav_log_label,
         descriptionRes = R.string.nav_log_description,
         iconRes = R.drawable.ic_m3_call_log,
+    ),
+
+    Debug(
+        route = Route.Debug,
+        labelRes = R.string.nav_debug_label,
+        descriptionRes = R.string.nav_debug_description,
+        iconRes = R.drawable.ic_m3_experiment,
     ),
 
     Settings(
@@ -100,7 +99,9 @@ enum class NavItem(
     );
 
     companion object {
-        val enabled = entries.filter { it.enabled }
+        val enabled = entries
+            .filter { it.enabled }
+            .sortedBy { it.ordinal }
     }
 }
 

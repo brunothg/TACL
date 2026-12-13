@@ -18,6 +18,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RichTooltip
+import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults.rememberTooltipPositionProvider
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,89 +53,226 @@ fun FilterActionIndicator(
 }
 
 @Composable
-private fun CallLogActionIcon(action: FilterAction) {
-    Icon(
-        painter = painterResource(
-            when (action.callLog) {
-                true -> R.drawable.ic_m3_chat_bubble
-                false -> R.drawable.ic_m3_chat_bubble_off
-                null -> R.drawable.ic_m3_chat_dashed
-            }
-        ),
-        contentDescription = stringResource(
-            when (action.callLog) {
-                true -> R.string.filter_action_call_log_on_description
-                false -> R.string.filter_action_call_log_off_description
-                null -> R.string.filter_action_system_default_description
-            }
-        ),
-        tint = statusColor(action.callLog),
+private fun CallLogActionIcon(
+    action: FilterAction,
+    modifier: Modifier = Modifier,
+) {
+    val tooltipPosition = rememberTooltipPositionProvider(
+        TooltipAnchorPosition.Above,
     )
+    val tooltipState = rememberTooltipState()
+
+    TooltipBox(
+        modifier = modifier,
+        positionProvider = tooltipPosition,
+        state = tooltipState,
+        tooltip = {
+            RichTooltip(
+                title = {
+                    Text(
+                        text = stringResource(R.string.filter_action_call_log_label),
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(
+                            when(action.callLog) {
+                                true -> R.string.filter_action_call_log_on_description
+                                false -> R.string.filter_action_call_log_off_description
+                                null -> R.string.filter_action_system_default_description
+                            }
+                        ),
+                    )
+                },
+            )
+        },
+    ) {
+        Icon(
+            painter = painterResource(
+                when (action.callLog) {
+                    true -> R.drawable.ic_m3_chat_bubble
+                    false -> R.drawable.ic_m3_chat_bubble_off
+                    null -> R.drawable.ic_m3_chat_dashed
+                }
+            ),
+            contentDescription = stringResource(
+                when (action.callLog) {
+                    true -> R.string.filter_action_call_log_on_description
+                    false -> R.string.filter_action_call_log_off_description
+                    null -> R.string.filter_action_system_default_description
+                }
+            ),
+            tint = statusColor(action.callLog),
+        )
+    }
 }
 
 @Composable
-private fun NotificationActionIcon(action: FilterAction) {
-    Icon(
-        painter = painterResource(
-            when (action.notification) {
-                true -> R.drawable.ic_m3_notifications
-                false -> R.drawable.ic_m3_notifications_off
-                null -> R.drawable.ic_m3_notifications
-            }
-        ),
-        contentDescription = stringResource(
-            when (action.notification) {
-                true -> R.string.filter_action_notification_on_description
-                false -> R.string.filter_action_notification_off_description
-                null -> R.string.filter_action_system_default_description
-            }
-        ),
-        tint = statusColor(action.notification),
+private fun NotificationActionIcon(
+    action: FilterAction,
+    modifier: Modifier = Modifier,
+) {
+    val tooltipPosition = rememberTooltipPositionProvider(
+        TooltipAnchorPosition.Above,
     )
+    val tooltipState = rememberTooltipState()
+
+    TooltipBox(
+        modifier = modifier,
+        positionProvider = tooltipPosition,
+        state = tooltipState,
+        tooltip = {
+            RichTooltip(
+                title = {
+                    Text(
+                        text = stringResource(R.string.filter_action_notification_label),
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(
+                            when(action.notification) {
+                                true -> R.string.filter_action_notification_on_description
+                                false -> R.string.filter_action_notification_off_description
+                                null -> R.string.filter_action_system_default_description
+                            }
+                        ),
+                    )
+                },
+            )
+        },
+    ) {
+        Icon(
+            painter = painterResource(
+                when (action.notification) {
+                    true -> R.drawable.ic_m3_notifications
+                    false -> R.drawable.ic_m3_notifications_off
+                    null -> R.drawable.ic_m3_notifications
+                }
+            ),
+            contentDescription = stringResource(
+                when (action.notification) {
+                    true -> R.string.filter_action_notification_on_description
+                    false -> R.string.filter_action_notification_off_description
+                    null -> R.string.filter_action_system_default_description
+                }
+            ),
+            tint = statusColor(action.notification),
+        )
+    }
 }
 
 @Composable
-private fun RingActionIcon(action: FilterAction) {
-    Icon(
-        painter = painterResource(
-            when (action.ring) {
-                true -> R.drawable.ic_m3_mobile_sound
-                false -> R.drawable.ic_m3_mobile_sound_off
-                null -> R.drawable.ic_m3_mobile
-            }
-        ),
-        contentDescription = stringResource(
-            when (action.ring) {
-                true -> R.string.filter_action_ring_on_description
-                false -> R.string.filter_action_ring_off_description
-                null -> R.string.filter_action_system_default_description
-            }
-        ),
-        tint = statusColor(action.ring),
+private fun RingActionIcon(
+    action: FilterAction,
+    modifier: Modifier = Modifier,
+) {
+    val tooltipPosition = rememberTooltipPositionProvider(
+        TooltipAnchorPosition.Above,
     )
+    val tooltipState = rememberTooltipState()
+
+    TooltipBox(
+        modifier = modifier,
+        positionProvider = tooltipPosition,
+        state = tooltipState,
+        tooltip = {
+            RichTooltip(
+                title = {
+                    Text(
+                        text = stringResource(R.string.filter_action_ring_label),
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(
+                            when(action.ring) {
+                                true -> R.string.filter_action_ring_on_description
+                                false -> R.string.filter_action_ring_off_description
+                                null -> R.string.filter_action_system_default_description
+                            }
+                        ),
+                    )
+                },
+            )
+        },
+    ) {
+        Icon(
+            painter = painterResource(
+                when (action.ring) {
+                    true -> R.drawable.ic_m3_mobile_sound
+                    false -> R.drawable.ic_m3_mobile_sound_off
+                    null -> R.drawable.ic_m3_mobile
+                }
+            ),
+            contentDescription = stringResource(
+                when (action.ring) {
+                    true -> R.string.filter_action_ring_on_description
+                    false -> R.string.filter_action_ring_off_description
+                    null -> R.string.filter_action_system_default_description
+                }
+            ),
+            tint = statusColor(action.ring),
+        )
+    }
 }
 
 @Composable
-private fun BlockActionIcon(action: FilterAction) {
-    Icon(
-        painter = painterResource(
-            when (action.block) {
-                BlockType.HANGUP -> R.drawable.ic_m3_phone_cancel
-                BlockType.IGNORE -> R.drawable.ic_m3_phone_missed
-                BlockType.NONE -> R.drawable.ic_m3_phone_enabled
-                null -> R.drawable.ic_m3_phone_enabled
-            }
-        ),
-        contentDescription = stringResource(
-            when (action.block) {
-                BlockType.HANGUP -> R.string.filter_action_block_hangup_description
-                BlockType.IGNORE -> R.string.filter_action_block_ignore_description
-                BlockType.NONE -> R.string.filter_action_block_none_description
-                null -> R.string.filter_action_system_default_description
-            }
-        ),
-        tint = statusColor(action.block)
+private fun BlockActionIcon(
+    action: FilterAction,
+    modifier: Modifier = Modifier,
+) {
+    val tooltipPosition = rememberTooltipPositionProvider(
+        TooltipAnchorPosition.Above,
     )
+    val tooltipState = rememberTooltipState()
+
+    TooltipBox(
+        modifier = modifier,
+        positionProvider = tooltipPosition,
+        state = tooltipState,
+        tooltip = {
+            RichTooltip(
+                title = {
+                    Text(
+                        text = stringResource(R.string.filter_action_block_label),
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(
+                            when(action.block) {
+                                BlockType.HANGUP -> R.string.filter_action_block_hangup_description
+                                BlockType.IGNORE -> R.string.filter_action_block_ignore_description
+                                BlockType.NONE -> R.string.filter_action_block_none_description
+                                null -> R.string.filter_action_system_default_description
+                            }
+                        ),
+                    )
+                },
+            )
+        },
+    ) {
+        Icon(
+            painter = painterResource(
+                when (action.block) {
+                    BlockType.HANGUP -> R.drawable.ic_m3_phone_cancel
+                    BlockType.IGNORE -> R.drawable.ic_m3_phone_missed
+                    BlockType.NONE -> R.drawable.ic_m3_phone_enabled
+                    null -> R.drawable.ic_m3_phone_enabled
+                }
+            ),
+            contentDescription = stringResource(
+                when (action.block) {
+                    BlockType.HANGUP -> R.string.filter_action_block_hangup_description
+                    BlockType.IGNORE -> R.string.filter_action_block_ignore_description
+                    BlockType.NONE -> R.string.filter_action_block_none_description
+                    null -> R.string.filter_action_system_default_description
+                }
+            ),
+            tint = statusColor(action.block)
+        )
+    }
 }
 
 /**

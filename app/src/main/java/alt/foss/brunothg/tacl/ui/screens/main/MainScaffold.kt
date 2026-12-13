@@ -115,12 +115,14 @@ private fun TaclNavHost(
             )
         }
 
-        composable<Route.Debug> {
-            UiTodo("Debug route")
-        }
-
         composable<Route.Log> { navBackEntry ->
             LogScreen(
+                navigation = rememberScreenNavigation(navController, navBackEntry)
+            )
+        }
+
+        composable<Route.Debug> { navBackEntry ->
+            DebugScreen(
                 navigation = rememberScreenNavigation(navController, navBackEntry)
             )
         }

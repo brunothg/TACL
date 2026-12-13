@@ -43,13 +43,17 @@
     <string name="misc_value_default">Default</string>
 
     <string name="filter_action_system_default_description">System default</string>
+    <string name="filter_action_block_label">Block</string>
     <string name="filter_action_block_ignore_description">Ignore calls</string>
     <string name="filter_action_block_hangup_description">Hangup calls</string>
     <string name="filter_action_block_none_description">Do not block calls</string>
+    <string name="filter_action_ring_label">Ring</string>
     <string name="filter_action_ring_on_description">Do ring</string>
     <string name="filter_action_ring_off_description">Do not ring</string>
+    <string name="filter_action_notification_label">Notification</string>
     <string name="filter_action_notification_on_description">Show notification</string>
     <string name="filter_action_notification_off_description">Do not show notification</string>
+    <string name="filter_action_call_log_label">Call log</string>
     <string name="filter_action_call_log_on_description">Log call</string>
     <string name="filter_action_call_log_off_description">Do not log call</string>
 
@@ -72,6 +76,9 @@
     <string name="filter_editor_matcher_invert_label">Invert</string>
     <string name="filter_editor_regex_matcher_regex_label">Regular expression</string>
     <string name="filter_editor_regex_matcher_error_invalid_regex">This is not a valid regular expression</string>
+
+    <string name="call_editor_phone_number_label">Phone number</string>
+    <string name="call_editor_region_label">Region</string>
 
     <string name="setup_page_welcome_heading">Let\'s TACL them all</string>
     <string name="setup_page_welcome_heading_sub">Intercept the noise</string>
@@ -172,6 +179,14 @@
 
     <string name="screen_log_label">Log</string>
     <string name="screen_log_no_data_message">No log entries available</string>
+
+    <string name="screen_debug_label">Debug</string>
+    <string name="screen_debug_no_trace_message">No filter trace available</string>
+    <string name="screen_debug_phone_number_label">Phone number</string>
+    <string name="screen_debug_input_label">Input</string>
+    <string name="screen_debug_output_label">Output</string>
+    <string name="screen_debug_result_label">Result</string>
+    <string name="screen_debug_call_label">Debug call</string>
 
     <string name="screen_settings_label">Settings</string>
     <string name="screen_settings_call_screening_role_label">Call screening</string>

@@ -40,15 +40,19 @@ import alt.foss.brunothg.tacl.ui.theme.TaclPreview
 fun FilterBar(
     modifier: Modifier = Modifier,
     shape: Shape = CircleShape,
+    readonly: Boolean = false,
+    enabled: Boolean = true,
     value: String,
     onValueChange: (String) -> Unit,
-    placeholder: String? = null,
+    placeholder: String = stringResource(R.string.misc_action_search),
 ){
     val focusManager = LocalFocusManager.current
 
     OutlinedTextField(
         modifier = modifier,
         shape = shape,
+        readOnly = readonly,
+        enabled = enabled,
         singleLine = true,
         value = value,
         onValueChange = onValueChange,
@@ -63,9 +67,7 @@ fun FilterBar(
             )
         },
         placeholder = {
-            Text(
-                placeholder ?: stringResource(R.string.misc_action_search)
-            )
+            Text(placeholder)
         }
     )
 }

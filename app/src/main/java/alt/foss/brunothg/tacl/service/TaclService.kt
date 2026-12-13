@@ -19,11 +19,9 @@ import alt.foss.brunothg.tacl.bl.log.FilterLogEntry
 import alt.foss.brunothg.tacl.di.TaclServiceEntryPoint
 import alt.foss.brunothg.tacl.misc.measureFirstEmissionTime
 import alt.foss.brunothg.tacl.service.CallUtils.toTaclCall
-import android.Manifest
 import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.util.Log
-import androidx.annotation.RequiresPermission
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.CoroutineScope
@@ -165,7 +163,6 @@ class TaclService : CallScreeningService() {
         Log.d("TaclService", "onCreate")
     }
 
-    @RequiresPermission(Manifest.permission.READ_PHONE_STATE)
     override fun onScreenCall(callDetails: Call.Details) {
         if (callDetails.callDirection != Call.Details.DIRECTION_INCOMING) {
             return

@@ -10,17 +10,16 @@
 
 package alt.foss.brunothg.tacl.service
 
+import alt.foss.brunothg.tacl.TaclApplication
+import alt.foss.brunothg.tacl.bl.Call
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import android.util.Log
-import androidx.annotation.RequiresPermission
 import androidx.core.content.ContextCompat
-import alt.foss.brunothg.tacl.TaclApplication
-import alt.foss.brunothg.tacl.bl.Call
-import android.net.Uri
 import java.net.URI
 import java.util.Locale
 
@@ -45,7 +44,6 @@ object CallUtils {
      * @param context The [Context] of the application.
      * @return The current sim region of the device if available (ISO country code).
      */
-    @RequiresPermission(Manifest.permission.READ_PHONE_STATE)
     fun getSimRegion(
         context: Context,
     ): String? {
@@ -132,7 +130,6 @@ object CallUtils {
      *
      * @return The default call region of the device.
      */
-    @RequiresPermission(Manifest.permission.READ_PHONE_STATE)
     fun getDefaultCallRegion(
         context: Context,
         locale: Locale = Locale.getDefault(),
@@ -154,7 +151,6 @@ object CallUtils {
      *
      * @see getDefaultCallRegion
      */
-    @RequiresPermission(Manifest.permission.READ_PHONE_STATE)
     fun android.telecom.Call.Details.toTaclCall(
         context: Context? = null,
         region: String? = null,

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import alt.foss.brunothg.tacl.R
 import alt.foss.brunothg.tacl.ui.components.misc.FilterBar
 import alt.foss.brunothg.tacl.ui.theme.TaclPreview
+import androidx.compose.ui.platform.LocalInspectionMode
 import java.util.Locale
 import kotlin.math.max
 
@@ -72,6 +73,7 @@ fun CallRegionEditor(
     onChange: (CallRegionEditorUiState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isPreview = LocalInspectionMode.current
     val locale = LocalLocale.current.platformLocale
     val allCountries = remember(state.regions) {
         state.regions.mapNotNull { region ->
@@ -109,6 +111,7 @@ fun CallRegionEditor(
     ) {
         FilterBar(
             value = state.filter,
+            readonly = isPreview,
             onValueChange = {
                 onChange(state.copy(filter = it))
             },
