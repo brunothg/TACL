@@ -1,3 +1,13 @@
+/*
+ * Copyright (c) 2026. brunothg
+ *
+ * This program is licensed under the GNU General Public License version 3
+ * or (at your option) any later version. See the LICENSE file for details.
+ *
+ * See the LICENSE file for the full license text.
+ *
+ */
+
 import com.android.build.api.variant.FilterConfiguration
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -34,8 +44,8 @@ android {
         applicationId = "alt.foss.brunothg.tacl"
         minSdk = 29
         targetSdk = 37
-        versionCode = 200
-        versionName = "0.2.0"
+        versionCode = 300
+        versionName = "0.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
