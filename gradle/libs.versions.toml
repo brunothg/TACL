@@ -21,7 +21,7 @@ hiltAndroid = "1.4.0"
 room = "2.8.5"
 aboutLibraries = "15.3.0"
 
-composeBom = "2026.09.00"
+composeBom = "2026.12.00"
 activityCompose = "1.13.0"
 navigationCompose = "2.10.2"
 

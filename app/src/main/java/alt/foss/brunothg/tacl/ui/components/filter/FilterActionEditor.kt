@@ -10,10 +10,16 @@
 
 package alt.foss.brunothg.tacl.ui.components.filter
 
+import alt.foss.brunothg.tacl.R
+import alt.foss.brunothg.tacl.bl.filter.BlockType
+import alt.foss.brunothg.tacl.bl.filter.FilterAction
+import alt.foss.brunothg.tacl.ui.components.filter.FilterActionEditorUiState.Companion.toUiState
+import alt.foss.brunothg.tacl.ui.theme.TaclPreview
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -33,11 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import alt.foss.brunothg.tacl.R
-import alt.foss.brunothg.tacl.bl.filter.BlockType
-import alt.foss.brunothg.tacl.bl.filter.FilterAction
-import alt.foss.brunothg.tacl.ui.components.filter.FilterActionEditorUiState.Companion.toUiState
-import alt.foss.brunothg.tacl.ui.theme.TaclPreview
 
 /**
  * UI state for the filter action editor.
